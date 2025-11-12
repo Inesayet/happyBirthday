@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 23rd Birthday!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Quicksand:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 25%, #ffe8f5 50%, #fff0f9 75%, #ffeef8 100%);
+      background-size: 400% 400%;
+      animation: gentleShift 15s ease infinite;
+      min-height: 100vh;
+      position: relative;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><text y="16" font-size="16">✨</text></svg>'), auto;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: floatUp 4s ease-in infinite;
+      opacity: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .crown {
+      font-size: 4rem;
+      animation: wiggle 2s ease-in-out infinite, float 3s ease-in-out infinite;
+      display: inline-block;
+      filter: drop-shadow(0 4px 8px rgba(255, 182, 193, 0.4));
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: #d87093;
+      margin: 20px 0;
+      animation: fadeInDown 1s ease-out;
+      letter-spacing: 3px;
+    }
+
+    .age-wrapper {
+      margin: 30px 0;
+      position: relative;
+    }
+
+    .age {
+      font-size: 8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffb6d9 0%, #ffc9e0 25%, #ffb3d9 50%, #ffc9e0 75%, #ffb6d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: bounceGentle 2s ease-in-out infinite;
+      display: inline-block;
+      filter: drop-shadow(0 4px 12px rgba(255, 182, 193, 0.3));
+    }
+
+    .sparkles {
+      position: absolute;
+      font-size: 2rem;
+      animation: twinkle 1.5s ease-in-out infinite;
+    }
+
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: #db7093;
+      font-style: italic;
+      margin: 20px 0;
+      animation: fadeIn 1s ease-out 0.5s both;
+    }
+
+    .funny-line {
+      font-size: 1.3rem;
+      color: #c98ea3;
+      margin: 20px 0;
+      font-weight: 500;
+      animation: fadeIn 1s ease-out 0.8s both;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      color: #b37a8f;
+      line-height: 2;
+      margin: 30px auto;
+      max-width: 600px;
+      animation: fadeIn 1s ease-out 1s both;
+      font-weight: 300;
+    }
+
+    .cake-section {
+      margin: 40px 0;
+      animation: fadeIn 1s ease-out 1.2s both;
+    }
+
+    .cake {
+      font-size: 6rem;
+      display: inline-block;
+      animation: rotate360 3s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(255, 182, 193, 0.4));
+    }
+
+    .candles-text {
+      font-size: 1rem;
+      color: #d87093;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .button-group {
+      margin: 40px 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease-out 1.4s both;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ffc9e0 0%, #ffb3d9 100%);
+      border: none;
+      padding: 18px 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 182, 193, 0.4);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .compliment-box {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 500px;
+      border: 2px solid rgba(255, 182, 193, 0.3);
+      display: none;
+      animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .compliment-text {
+      font-size: 1.3rem;
+      color: #d87093;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .compliment-sub {
+      font-size: 0.95rem;
+      color: #c98ea3;
+      font-style: italic;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+      animation: bubbleFloat 6s ease-in-out infinite;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    @keyframes gentleShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    }
+
+    @keyframes rotate360 {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0.4;
+      }
+      25% {
+        transform: translate(30px, -40px);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translate(-20px, -80px);
+        opacity: 0.4;
+      }
+      75% {
+        transform: translate(40px, -120px);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 3rem; }
+      .age { font-size: 5rem; }
+      .name { font-size: 2rem; }
+      .cake { font-size: 4rem; }
+      .button-group { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="crown">👑</div>
+    <h1>Happy Birthday</h1>
+    
+    <div class="age-wrapper">
+      <span class="sparkles" style="left: 20%; top: 20%;">✨</span>
+      <span class="sparkles" style="right: 20%; top: 20%; animation-delay: 0.5s;">✨</span>
+      <span class="sparkles" style="left: 15%; bottom: 20%; animation-delay: 1s;">💫</span>
+      <span class="sparkles" style="right: 15%; bottom: 20%; animation-delay: 1.5s;">💫</span>
+      <div class="age">23</div>
+    </div>
+
+    <div class="name">Queen of Everything! 💕</div>
+    
+    <div class="funny-line">
+      "You light up every room you walk into!" ✨
+    </div>
+
+    <p class="message">
+      Your smile brightens our darkest days and your laugh fills our hearts with joy. 
+      You're absolutely gorgeous inside and out, and we're so lucky to have you in our lives. 
+      We'll love you forever and always! 💕
+    </p>
+
+    <div class="cake-section">
+      <div class="cake">🎂</div>
+      <p class="candles-text">(Make a wish before the candles set off the smoke alarm!)</p>
+    </div>
+
+    <div class="button-group">
+      <button class="btn" onclick="blowCandles()">
+        <span>🕯️ Blow Candles 🕯️</span>
+      </button>
+      <button class="btn" onclick="showCompliment()">
+        <span>💖 Get Compliment 💖</span>
+      </button>
+    </div>
+
+    <div class="compliment-box" id="complimentBox">
+      <div class="compliment-text">You're absolutely stunning! 🌟</div>
+      <div class="compliment-sub">(And we're not just saying that because it's your birthday)</div>
+    </div>
+  </div>
+
+  <script>
+    // Create floating bubbles
+    for (let i = 0; i < 15; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      const size = 50 + Math.random() * 150;
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.left = Math.random() * 100 + '%';
+      bubble.style.top = Math.random() * 100 + '%';
+      bubble.style.animationDelay = Math.random() * 4 + 's';
+      bubble.style.animationDuration = (5 + Math.random() * 3) + 's';
+      document.body.appendChild(bubble);
+    }
+
+    // Floating hearts on mouse move
+    let heartTimer;
+    document.addEventListener('mousemove', (e) => {
+      clearTimeout(heartTimer);
+      heartTimer = setTimeout(() => {
+        if (Math.random() > 0.5) {
+          const heart = document.createElement('div');
+          heart.className = 'floating-hearts';
+          heart.textContent = ['💕', '💖', '💗', '💝', '🌸', '🦋'][Math.floor(Math.random() * 6)];
+          heart.style.left = e.clientX + 'px';
+          heart.style.top = e.clientY + 'px';
+          heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 4000);
+        }
+      }, 50);
+    });
+
+    const compliments = [
+      { text: "You're absolutely gorgeous! 🌟", sub: "(Inside and out, always and forever)" },
+      { text: "You light up every place you go! ✨", sub: "(Like sunshine on the cloudiest days)" },
+      { text: "Your beauty radiates everywhere! 💫", sub: "(We're so blessed to know you)" },
+      { text: "You're the light of our lives! 🌸", sub: "(And we'll love you forever)" },
+      { text: "Your smile brightens the world! 😊", sub: "(We're so lucky to have you)" },
+      { text: "You make everything beautiful! 🦋", sub: "(Just by being you - we love you always)" }
+    ];
+
+    function showCompliment() {
+      const box = document.getElementById('complimentBox');
+      const randomComp = compliments[Math.floor(Math.random() * compliments.length)];
+      
+      box.querySelector('.compliment-text').textContent = randomComp.text;
+      box.querySelector('.compliment-sub').textContent = randomComp.sub;
+      box.style.display = 'block';
+
+      // Confetti burst
+      createConfetti(50);
+
+      setTimeout(() => {
+        box.style.display = 'none';
+      }, 4000);
+    }
+
+    function blowCandles() {
+      const cake = document.querySelector('.cake');
+      const candlesText = document.querySelector('.candles-text');
+      
+      // Animate cake
+      cake.style.animation = 'none';
+      setTimeout(() => {
+        cake.style.animation = 'rotate360 3s ease-in-out infinite';
+      }, 10);
+
+      // Change text
+      candlesText.textContent = "🎉 YAAASS! Wish granted! 🎉";
+      setTimeout(() => {
+        candlesText.textContent = "(Make a wish before the candles set off the smoke alarm!)";
+      }, 3000);
+
+      // Massive confetti
+      createConfetti(100);
+
+      // Create heart explosion
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-hearts';
+          heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.top = '100%';
+          heart.style.animationDuration = (2 + Math.random() * 1) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 50);
+      }
+    }
+
+    function createConfetti(count) {
+      const colors = ['#ffb6d9', '#ffc9e0', '#ffb3d9', '#ff99cc', '#ffcceb'];
+      for (let i = 0; i < count; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        confetti.style.animation = `confettiFall ${2 + Math.random() * 2}s linear`;
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
